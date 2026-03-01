@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🎨INFINITE DRAW</title>
+</head>
+<body style="margin:0;background:#111;">
+<canvas id="c"></canvas>
+
+<script>
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let drawing=false;
+
+canvas.onmousedown=()=>drawing=true;
+canvas.onmouseup=()=>drawing=false;
+canvas.onmousemove=e=>{
+  if(!drawing) return;
+  ctx.fillStyle=`hsl(${Date.now()%360},100%,60%)`;
+  ctx.beginPath();
+  ctx.arc(e.clientX,e.clientY,5,0,6.28);
+  ctx.fill();
+};
+</script>
+</body>
+</html>
